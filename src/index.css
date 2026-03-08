@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 0 0% 15%;
+
+    --card: 40 33% 98%;
+    --card-foreground: 0 0% 15%;
+
+    --popover: 40 33% 98%;
+    --popover-foreground: 0 0% 15%;
+
+    --primary: 37 38% 60%;
+    --primary-foreground: 40 33% 98%;
+
+    --secondary: 40 15% 93%;
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 40 15% 93%;
+    --muted-foreground: 40 5% 45%;
+
+    --accent: 37 38% 60%;
+    --accent-foreground: 40 33% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 37 15% 85%;
+    --input: 37 15% 85%;
+    --ring: 37 38% 60%;
+
+    --radius: 0.5rem;
+
+    --gold: 37 38% 60%;
+    --gold-light: 37 45% 82%;
+    --section-alt: 37 20% 95%;
+    --highlight: 37 38% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    @apply px-6 py-16 md:px-10 md:py-24 lg:px-16;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(37 38% 60%) 0%,
+      hsl(37 55% 72%) 100%
+    );
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-1;
+  }
+
+  .animate-in-view {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+
+  .animate-in-view.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .text-gold {
+    color: hsl(37 38% 60%);
+  }
+
+  .bg-gold {
+    background-color: hsl(37 38% 60%);
+  }
+
+  .border-gold {
+    border-color: hsl(37 38% 60%);
+  }
+}
+
+/* Marquee animation for announcement bar */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
